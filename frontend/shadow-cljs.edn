@@ -1,0 +1,19 @@
+{:source-paths ["src"]
+ :dependencies [[reagent "1.2.0"]
+                [re-frame "1.4.3"]
+                [day8.re-frame/http-fx "0.2.4"]
+                [cljs-ajax "0.8.4"]
+                [bidi "2.1.6"]
+                [kibu/pushy "0.3.8"]
+                [com.andrewmcveigh/cljs-time "0.5.2"]]
+ :builds {:app {:target :browser
+                :output-dir "resources/public/js"
+                :asset-path "/js"
+                :modules {:main {:init-fn ticket-system.core/init!}}
+                :devtools {:http-root "resources/public"
+                           :http-port 8280}
+                :dev {:compiler-options {:closure-defines {ticket-system.config/API_BASE "http://localhost:3000"}}}
+                :release {:compiler-options {:closure-defines {ticket-system.config/API_BASE ""}}}}
+          :test {:target :node-test
+                 :output-to "out/test.js"
+                 :ns-regexp "-test$"}}}

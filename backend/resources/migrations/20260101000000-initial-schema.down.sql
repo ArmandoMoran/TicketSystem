@@ -1,0 +1,22 @@
+-- Rollback initial schema
+DROP TABLE IF EXISTS refresh_tokens;
+--;;
+DROP TABLE IF EXISTS attachments;
+--;;
+DROP TABLE IF EXISTS ticket_audit_log;
+--;;
+DROP TABLE IF EXISTS ticket_comments;
+--;;
+DROP TABLE IF EXISTS ticket_tags;
+--;;
+DROP TABLE IF EXISTS tickets;
+--;;
+DROP TABLE IF EXISTS tags;
+--;;
+DROP TABLE IF EXISTS contacts;
+--;;
+ALTER TABLE users DROP FOREIGN KEY fk_users_team;
+--;;
+DROP TABLE IF EXISTS teams;
+--;;
+DROP TABLE IF EXISTS users;

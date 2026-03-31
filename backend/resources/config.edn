@@ -1,0 +1,11 @@
+{:type :edn
+ :db {:host #or [#env DB_HOST "localhost"]
+      :port #long #or [#env DB_PORT "3306"]
+      :name #or [#env DB_NAME "ticket_system"]
+      :user #or [#env DB_USER "ticket_app"]
+      :password #or [#env DB_PASSWORD "ticket_secret_dev"]}
+ :app {:port #long #or [#env APP_PORT "3000"]
+       :env #or [#env APP_ENV "development"]
+       :secret #or [#env APP_SECRET "change-me-in-production-use-a-long-random-string"]}
+ :storage {:type #or [#env STORAGE_TYPE "local"]
+           :path #or [#env STORAGE_PATH "./uploads"]}}

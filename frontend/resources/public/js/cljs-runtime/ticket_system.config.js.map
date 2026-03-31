@@ -1,0 +1,1 @@
+{"version":3,"sources":["ticket_system/config.cljs"],"mappings":";AAEA;;;gCAAA,AAAAA,YAAA,gCAAA,5EAAaC;AAEb,AAAKC,gCAASD","names":["js/goog.define","ticket-system.config/API_BASE","ticket-system.config/api-base"],"sourcesContent":["(ns ticket-system.config)\r\n\r\n(goog-define API_BASE \"http://localhost:3000\")\r\n\r\n(def api-base API_BASE)\r\n"]}

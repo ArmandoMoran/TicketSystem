@@ -1,0 +1,46 @@
+{:paths ["src" "resources"]
+ :deps {org.clojure/clojure                {:mvn/version "1.12.0"}
+        ;; HTTP server
+        ring/ring-core                      {:mvn/version "1.12.2"}
+        ring/ring-jetty-adapter             {:mvn/version "1.12.2"}
+        ring/ring-defaults                  {:mvn/version "0.5.0"}
+        ;; Routing
+        metosin/reitit-ring                 {:mvn/version "0.7.2"}
+        metosin/reitit-malli               {:mvn/version "0.7.2"}
+        metosin/reitit-swagger             {:mvn/version "0.7.2"}
+        metosin/reitit-swagger-ui          {:mvn/version "0.7.2"}
+        ;; Content negotiation
+        metosin/muuntaja                    {:mvn/version "0.6.11"}
+        ;; Schema validation
+        metosin/malli                       {:mvn/version "0.16.4"}
+        ;; Database
+        com.github.seancorfield/next.jdbc   {:mvn/version "1.3.955"}
+        com.zaxxer/HikariCP                 {:mvn/version "6.2.1"}
+        com.mysql/mysql-connector-j         {:mvn/version "9.2.0"}
+        com.github.seancorfield/honeysql    {:mvn/version "2.7.1368"}
+        ;; Migrations
+        migratus/migratus                   {:mvn/version "1.5.8"}
+        ;; Auth
+        buddy/buddy-hashers                 {:mvn/version "2.0.167"}
+        buddy/buddy-sign                    {:mvn/version "3.6.1-359"}
+        ;; Logging
+        com.taoensso/timbre                 {:mvn/version "6.6.1"}
+        com.fasterxml.jackson.core/jackson-core {:mvn/version "2.18.2"}
+        ;; Config
+        aero/aero                           {:mvn/version "1.1.6"}
+        ;; UUID
+        danlentz/clj-uuid                   {:mvn/version "0.1.9"}}
+
+ :aliases
+ {:dev     {:extra-paths ["dev" "test"]
+            :extra-deps  {ring/ring-mock {:mvn/version "0.4.0"}
+                          nrepl/nrepl    {:mvn/version "1.3.0"}}
+            :main-opts   ["-m" "nrepl.cmdline" "--interactive"]}
+  :run     {:main-opts ["-m" "ticket-system.core"]}
+  :migrate {:main-opts ["-m" "ticket-system.db.migrate"]}
+  :migrate-create {:main-opts ["-m" "ticket-system.db.migrate-create"]}
+  :seed    {:main-opts ["-m" "ticket-system.db.seed"]}
+  :test    {:extra-paths ["test"]
+            :extra-deps  {lambdaisland/kaocha {:mvn/version "1.91.1392"}
+                          ring/ring-mock      {:mvn/version "0.4.0"}}
+            :main-opts   ["-m" "kaocha.runner"]}}}
