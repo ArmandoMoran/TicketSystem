@@ -42,9 +42,10 @@
 (defn json-request
   "Create a JSON request."
   [method uri body & {:keys [token]}]
-  (let [req (-> (mock/request method uri)
+  (let [json-str (slurp (m/encode m/instance "application/json" body))
+        req (-> (mock/request method uri)
                 (mock/content-type "application/json")
-                (mock/body (m/encode m/instance "application/json" body)))]
+                (mock/body json-str))]
     (if token
       (mock/header req "Authorization" (str "Bearer " token))
       req)))
