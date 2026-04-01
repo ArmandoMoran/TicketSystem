@@ -404,7 +404,8 @@
             (assoc-in [:contact-form :submitting?] false)
             (assoc-in [:contact-form :data] {})
             (assoc :notification {:type :success :message "Contact saved"}))
-    :dispatch [:contacts/fetch]}))
+    :fx [[:dispatch [:contacts/fetch]]
+         [:dispatch [:navigate :contacts]]]}))
 
 (rf/reg-event-db
  :contact/save-failure
