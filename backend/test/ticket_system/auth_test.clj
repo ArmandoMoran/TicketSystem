@@ -32,7 +32,7 @@
 
     ;; Login with wrong password
     (let [response (app (h/json-request :post "/api/v1/auth/login"
-                                         {:email "auth@test.com" :password "wrong!"}))]
+                                         {:email "auth@test.com" :password "wrongpass!"}))]
       (is (= 401 (:status response))))
 
     ;; Login with non-existent email
