@@ -39,8 +39,8 @@
         :tickets [tickets/tickets-list-page]
         :ticket-create [tickets/ticket-create-page]
         :ticket-detail [tickets/ticket-detail-page]
-        :contacts [contacts/contacts-page]
-        :contact-create [contacts/contacts-page]
+        :contacts [contacts/contacts-page {:create-open? false}]
+        :contact-create [contacts/contacts-page {:create-open? true}]
         :admin [admin/admin-page]
         :admin-users [admin/admin-page]
         [dashboard/dashboard-page]))))
